@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Tareas - Firma Legal y Contable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        tr:hover td {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .priority-alta {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+
+        .priority-media {
+            background: #ffd93d;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .priority-baja {
+            background: #6bcf7f;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pendiente {
+            background: #ff9ff3;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-proceso {
+            background: #54a0ff;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-completada {
+            background: #10ac84;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #54a0ff, #5f27cd);
+            padding: 6px 15px;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, #10ac84, #00d2d3);
+            padding: 6px 15px;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ee5a6f, #f368e0);
+            padding: 6px 15px;
+            border-radius: 6px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: progress-shimmer 2s infinite;
+        }
+
+        @keyframes progress-shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Sistema de Gestión de Tareas</h1>
+        <p class="subtitle">Firma Legal y Contable - Costa Rica</p>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab" onclick="showTab('nuevaTarea')">Nueva Tarea</button>
+            <button class="tab" onclick="showTab('tareasPendientes')">Tareas Pendientes</button>
+            <button class="tab" onclick="showTab('tareasCompletadas')">Tareas Completadas</button>
+            <button class="tab" onclick="showTab('delegadas')">Tareas Delegadas</button>
+            <button class="tab" onclick="showTab('reportes')">Reportes</button>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content active">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">📈 Panel de Control</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPendientes">12</div>
+                    <div class="stat-label">Tareas Pendientes</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <div class="stat-number" id="tareasHoy">5</div>
+                    <div class="stat-label">Vencen Hoy</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="stat-number" id="tareasDelegadas">8</div>
+                    <div class="stat-label">Tareas Delegadas</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                    <div class="stat-number" id="completadasMes">45</div>
+                    <div class="stat-label">Completadas este Mes</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">Progreso del Mes</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;">
+                        65% Completado
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">⚡ Tareas Urgentes de Hoy</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Tarea</th>
+                            <th>Tipo</th>
+                            <th>Prioridad</th>
+                            <th>Responsable</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Empresa ABC S.A.</td>
+                            <td>Presentación Declaración D-101</td>
+                            <td>Tributario</td>
+                            <td><span class="priority-alta">ALTA</span></td>
+                            <td>Juan Pérez</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Consultores XYZ Ltda.</td>
+                            <td>Revisión Contrato Laboral</td>
+                            <td>Legal</td>
+                            <td><span class="priority-alta">ALTA</span></td>
+                            <td>María González</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Inversiones 506 S.A.</td>
+                            <td>Cierre Mensual Contable</td>
+                            <td>Contable</td>
+                            <td><span class="priority-media">MEDIA</span></td>
+                            <td>Carlos Rodríguez</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Nueva Tarea -->
+        <div id="nuevaTarea" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">➕ Agregar Nueva Tarea</h2>
+            
+            <div class="form-section">
+                <form id="taskForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cliente">Cliente *</label>
+                            <select id="cliente" required>
+                                <option value="">Seleccione un cliente</option>
+                                <option value="ConData">Condata</option>
+                                <option value="Vision Legal">Vision Legal</option>
+                                <option value="House of Horgmo">House of Horgmo</option>
+                                <option value="Elviria SRL">Elviria SRL</option>
+                                <option value="Mari Venegas">Mari Venegas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipoServicio">Tipo de Servicio *</label>
+                            <select id="tipoServicio" required>
+                                 <option value="ConData">Condata</option>
+                                <option value="Vision Legal">Vision Legal</option>
+                                <option value="Cobros Condata">Cobros Condata</option>
+                                <option value="Cobros Vision Legal">Cobros Vision Legal</option>
+                                <option value="Pagos">pagos</option>
+
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="prioridad">Prioridad *</label>
+                            <select id="prioridad" required>
+                                <option value="">Seleccione prioridad</option>
+                                <option value="Alta">🔴 Alta</option>
+                                <option value="Media">🟡 Media</option>
+                                <option value="Baja">🟢 Baja</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fechaVencimiento">Fecha de Vencimiento *</label>
+                            <input type="date" id="fechaVencimiento" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="responsable">Responsable *</label>
+                            <select id="responsable" required>
+                                <option value="">Seleccione responsable</option>
+                                <option value="Yo mismo">Yo mismo</option>
+                                <option value="Marcela">Marcela</option>
+                                <option value="Gelga">Gelga</option>
+                                <option value="Gerardo">Gerardo</option>
+                                <option value="Fabrizio">Fabrizio</option>
+                                <option value="Oscar">Oscar</option>
+                                <option value="Gustavo">Gustavo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="horasEstimadas">Horas Estimadas</label>
+                            <input type="number" id="horasEstimadas" min="0.5" step="0.5" placeholder="Ej: 2.5">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tituloTarea">Título de la Tarea *</label>
+                        <input type="text" id="tituloTarea" required placeholder="Ej: Presentación Declaración D-101">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">Descripción Detallada</label>
+                        <textarea id="descripcion" placeholder="Describa los detalles de la tarea, documentos necesarios, observaciones especiales..."></textarea>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="documentosRelacionados">Documentos Relacionados</label>
+                            <input type="text" id="documentosRelacionados" placeholder="Ej: Contrato #123, Factura #456">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notificarEmail">Notificar por Email</label>
+                            <select id="notificarEmail">
+                                <option value="no">No</option>
+                                <option value="si">Sí, al responsable</option>
+                                <option value="todos">Sí, a todo el equipo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" style="margin-top: 20px;">
+                        ✅ Guardar Tarea
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tareas Pendientes -->
+        <div id="tareasPendientes" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">📋 Tareas Pendientes</h2>
+            
+            <div class="filter-section">
+                <div class="form-group">
+                    <label for="filterCliente">Filtrar por Cliente</label>
+                    <select id="filterCliente">
+                        <option value="">Todos los clientes</option>
+                        <option value="Empresa ABC S.A.">Empresa ABC S.A.</option>
+                        <option value="Consultores XYZ Ltda.">Consultores XYZ Ltda.</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filterPrioridad">Filtrar por Prioridad</label>
+                    <select id="filterPrioridad">
+                        <option value="">Todas</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="filterResponsable">Filtrar por Responsable</label>
+                    <select id="filterResponsable">
+                        <option value="">Todos</option>
+                        <option value="Juan Pérez">Juan Pérez</option>
+                        <option value="María González">María González</option>
+                    </select>
+                </div>
+                
+                <button onclick="aplicarFiltros()">🔍 Aplicar Filtros</button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha Creación</th>
+                            <th>Cliente</th>
+                            <th>Tarea</th>
+                            <th>Tipo</th>
+                            <th>Prioridad</th>
+                            <th>Vencimiento</th>
+                            <th>Responsable</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTasksList">
+                        <tr>
+                            <td>15/09/2025</td>
+                            <td>Empresa ABC S.A.</td>
+                            <td>Presentación Declaración D-101</td>
+                            <td>Tributario</td>
+                            <td><span class="priority-alta">ALTA</span></td>
+                            <td>19/09/2025</td>
+                            <td>Juan Pérez</td>
+                            <td><span class="status-proceso">En Proceso</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                    <button class="btn-delete">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>16/09/2025</td>
+                            <td>Grupo Tico S.A.</td>
+                            <td>Elaboración Estados Financieros</td>
+                            <td>Contable</td>
+                            <td><span class="priority-media">MEDIA</span></td>
+                            <td>25/09/2025</td>
+                            <td>Carlos Rodríguez</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                    <button class="btn-delete">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>17/09/2025</td>
+                            <td>Servicios CR S.A.</td>
+                            <td>Constitución de Sociedad</td>
+                            <td>Societario</td>
+                            <td><span class="priority-baja">BAJA</span></td>
+                            <td>30/09/2025</td>
+                            <td>Ana Martínez</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-complete">Completar</button>
+                                    <button class="btn-edit">Editar</button>
+                                    <button class="btn-delete">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tareas Completadas -->
+        <div id="tareasCompletadas" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">✅ Historial de Tareas Completadas</h2>
+            
+            <div class="filter-section">
+                <div class="form-group">
+                    <label for="filterCompletadasDesde">Desde</label>
+                    <input type="date" id="filterCompletadasDesde">
+                </div>
+                
+                <div class="form-group">
+                    <label for="filterCompletadasHasta">Hasta</label>
+                    <input type="date" id="filterCompletadasHasta">
+                </div>
+                
+                <div class="form-group">
+                    <label for="filterCompletadasCliente">Cliente</label>
+                    <select id="filterCompletadasCliente">
+                        <option value="">Todos los clientes</option>
+                        <option value="Empresa ABC S.A.">Empresa ABC S.A.</option>
+                        <option value="Consultores XYZ Ltda.">Consultores XYZ Ltda.</option>
+                    </select>
+                </div>
+                
+                <button onclick="filtrarCompletadas()">🔍 Buscar</button>
+                <button onclick="exportarExcel()">📊 Exportar Excel</button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha Completada</th>
+                            <th>Cliente</th>
+                            <th>Tarea</th>
+                            <th>Tipo</th>
+                            <th>Responsable</th>
+                            <th>Tiempo Real</th>
+                            <th>Días de Entrega</th>
+                            <th>Notas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>18/09/2025</td>
+                            <td>Inversiones 506 S.A.</td>
+                            <td>Auditoría Trimestral</td>
+                            <td>Auditoría</td>
+                            <td>Juan Pérez</td>
+                            <td>15 horas</td>
+                            <td>3 días</td>
+                            <td>Completado sin observaciones</td>
+                        </tr>
+                        <tr>
+                            <td>17/09/2025</td>
+                            <td>Empresa ABC S.A.</td>
+                            <td>Declaración IVA Mensual</td>
+                            <td>Tributario</td>
+                            <td>María González</td>
+                            <td>4 horas</td>
+                            <td>1 día</td>
+                            <td>Presentado en ATVCR</td>
+                        </tr>
+                        <tr>
+                            <td>16/09/2025</td>
+                            <td>Consultores XYZ Ltda.</td>
+                            <td>Nómina Quincenal</td>
+                            <td>Contable</td>
+                            <td>Carlos Rodríguez</td>
+                            <td>6 horas</td>
+                            <td>2 días</td>
+                            <td>Pagos procesados correctamente</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tareas Delegadas -->
+        <div id="delegadas" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">👥 Tareas Delegadas a Colaboradores</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Juan Pérez - Pendientes</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #30cfd0, #330867);">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">María González - Pendientes</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Carlos Rodríguez - Pendientes</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ff9a9e, #fecfef);">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Ana Martínez - Pendientes</div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">Estado de Tareas Delegadas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Colaborador</th>
+                            <th>Cliente</th>
+                            <th>Tarea</th>
+                            <th>Fecha Asignación</th>
+                            <th>Fecha Límite</th>
+                            <th>Días Restantes</th>
+                            <th>Estado</th>
+                            <th>Progreso</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Juan Pérez</strong></td>
+                            <td>Empresa ABC S.A.</td>
+                            <td>Presentación Declaración D-101</td>
+                            <td>15/09/2025</td>
+                            <td>19/09/2025</td>
+                            <td style="color: red; font-weight: bold;">HOY</td>
+                            <td><span class="status-proceso">En Proceso</span></td>
+                            <td>
+                                <div class="progress-bar" style="height: 20px;">
+                                    <div class="progress-fill" style="width: 75%; font-size: 0.9em;">75%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn-edit">Seguimiento</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>María González</strong></td>
+                            <td>Consultores XYZ Ltda.</td>
+                            <td>Revisión Contrato Laboral</td>
+                            <td>16/09/2025</td>
+                            <td>20/09/2025</td>
+                            <td>1 día</td>
+                            <td><span class="status-proceso">En Proceso</span></td>
+                            <td>
+                                <div class="progress-bar" style="height: 20px;">
+                                    <div class="progress-fill" style="width: 50%; font-size: 0.9em;">50%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn-edit">Seguimiento</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Carlos Rodríguez</strong></td>
+                            <td>Inversiones 506 S.A.</td>
+                            <td>Cierre Mensual Contable</td>
+                            <td>10/09/2025</td>
+                            <td>25/09/2025</td>
+                            <td>6 días</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td>
+                                <div class="progress-bar" style="height: 20px;">
+                                    <div class="progress-fill" style="width: 10%; font-size: 0.9em;">10%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn-edit">Seguimiento</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ana Martínez</strong></td>
+                            <td>Servicios CR S.A.</td>
+                            <td>Constitución de Sociedad</td>
+                            <td>17/09/2025</td>
+                            <td>30/09/2025</td>
+                            <td>11 días</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td>
+                                <div class="progress-bar" style="height: 20px;">
+                                    <div class="progress-fill" style="width: 5%; font-size: 0.9em;">5%</div>
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn-edit">Seguimiento</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reportes -->
+        <div id="reportes" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">📊 Reportes y Análisis</h2>
+            
+            <div class="form-section">
+                <h3 style="margin-bottom: 20px; color: #34495e;">Generar Reporte Personalizado</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tipoReporte">Tipo de Reporte</label>
+                        <select id="tipoReporte">
+                            <option value="">Seleccione tipo</option>
+                            <option value="productividad">Productividad por Colaborador</option>
+                            <option value="cliente">Análisis por Cliente</option>
+                            <option value="tiempos">Tiempos de Entrega</option>
+                            <option value="vencimientos">Próximos Vencimientos</option>
+                            <option value="mensual">Resumen Mensual</option>
+                            <option value="facturacion">Horas para Facturación</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periodoDesde">Desde</label>
+                        <input type="date" id="periodoDesde">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="periodoHasta">Hasta</label>
+                        <input type="date" id="periodoHasta">
+                    </div>
+                    
+                    <div class="form-group" style="align-self: end;">
+                        <button onclick="generarReporte()">📈 Generar Reporte</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Tasa de Cumplimiento</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <div class="stat-number">3.2 días</div>
+                    <div class="stat-label">Tiempo Promedio de Entrega</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="stat-number">248 hrs</div>
+                    <div class="stat-label">Horas Trabajadas Este Mes</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                    <div class="stat-number">₡4.8M</div>
+                    <div class="stat-label">Valor Generado</div>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">Análisis de Productividad por Colaborador</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Colaborador</th>
+                            <th>Tareas Completadas</th>
+                            <th>En Proceso</th>
+                            <th>Pendientes</th>
+                            <th>Tiempo Promedio</th>
+                            <th>Eficiencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Juan Pérez</strong></td>
+                            <td>15</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>2.5 días</td>
+                            <td><span class="priority-baja">95%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>María González</strong></td>
+                            <td>12</td>
+                            <td>2</td>
+                            <td>3</td>
+                            <td>3.1 días</td>
+                            <td><span class="priority-baja">88%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Carlos Rodríguez</strong></td>
+                            <td>18</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>2.8 días</td>
+                            <td><span class="priority-baja">92%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ana Martínez</strong></td>
+                            <td>10</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>3.5 días</td>
+                            <td><span class="priority-media">85%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="chart-container">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">Top 5 Clientes por Volumen de Trabajo</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Total Tareas</th>
+                            <th>Horas Invertidas</th>
+                            <th>Valor Estimado</th>
+                            <th>Estado General</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Empresa ABC S.A.</strong></td>
+                            <td>28</td>
+                            <td>85 hrs</td>
+                            <td>₡1,275,000</td>
+                            <td><span class="status-completada">Al día</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Inversiones 506 S.A.</strong></td>
+                            <td>22</td>
+                            <td>68 hrs</td>
+                            <td>₡1,020,000</td>
+                            <td><span class="status-completada">Al día</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consultores XYZ Ltda.</strong></td>
+                            <td>19</td>
+                            <td>52 hrs</td>
+                            <td>₡780,000</td>
+                            <td><span class="status-proceso">1 pendiente</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grupo Tico S.A.</strong></td>
+                            <td>15</td>
+                            <td>48 hrs</td>
+                            <td>₡720,000</td>
+                            <td><span class="status-completada">Al día</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servicios CR S.A.</strong></td>
+                            <td>12</td>
+                            <td>35 hrs</td>
+                            <td>₡525,000</td>
+                            <td><span class="status-proceso">2 pendientes</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo almacenados en memoria
+        let tareas = [];
+        let tareasCompletadas = [];
+        let colaboradores = {
+            'Juan Pérez': { pendientes: 3, completadas: 15 },
+            'María González': { pendientes: 2, completadas: 12 },
+            'Carlos Rodríguez': { pendientes: 2, completadas: 18 },
+            'Ana Martínez': { pendientes: 1, completadas: 10 }
+        };
+
+        // Función para cambiar de pestaña
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Inicializar fecha actual en formularios
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                if (input.id === 'fechaVencimiento') {
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    input.min = tomorrow.toISOString().split('T')[0];
+                }
+            });
+        });
+
+        // Manejador del formulario de nueva tarea
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nuevaTarea = {
+                id: Date.now(),
+                cliente: document.getElementById('cliente').value,
+                tipoServicio: document.getElementById('tipoServicio').value,
+                prioridad: document.getElementById('prioridad').value,
+                fechaVencimiento: document.getElementById('fechaVencimiento').value,
+                responsable: document.getElementById('responsable').value,
+                horasEstimadas: document.getElementById('horasEstimadas').value,
+                tituloTarea: document.getElementById('tituloTarea').value,
+                descripcion: document.getElementById('descripcion').value,
+                documentosRelacionados: document.getElementById('documentosRelacionados').value,
+                notificarEmail: document.getElementById('notificarEmail').value,
+                fechaCreacion: new Date().toISOString().split('T')[0],
+                estado: 'Pendiente'
+            };
+            
+            tareas.push(nuevaTarea);
+            
+            // Mostrar mensaje de éxito
+            alert('✅ Tarea guardada exitosamente');
+            
+            // Limpiar formulario
+            this.reset();
+            
+            // Actualizar estadísticas
+            actualizarEstadisticas();
+        });
+
+        // Función para actualizar estadísticas del dashboard
+        function actualizarEstadisticas() {
+            document.getElementById('totalPendientes').textContent = tareas.filter(t => t.estado !== 'Completada').length;
+            document.getElementById('tareasHoy').textContent = tareas.filter(t => {
+                const hoy = new Date().toISOString().split('T')[0];
+                return t.fechaVencimiento === hoy && t.estado !== 'Completada';
+            }).length;
+            document.getElementById('tareasDelegadas').textContent = tareas.filter(t => 
+                t.responsable !== 'Yo mismo' && t.estado !== 'Completada'
+            ).length;
+            document.getElementById('completadasMes').textContent = tareasCompletadas.length;
+        }
+
+        // Funciones de filtrado
+        function aplicarFiltros() {
+            alert('📊 Filtros aplicados correctamente');
+        }
+
+        function filtrarCompletadas() {
+            alert('🔍 Búsqueda realizada');
+        }
+
+        // Función para exportar a Excel
+        function exportarExcel() {
+            alert('📊 Preparando archivo Excel... El archivo se descargará en breve.');
+        }
+
+        // Función para generar reportes
+        function generarReporte() {
+            const tipoReporte = document.getElementById('tipoReporte').value;
+            if (!tipoReporte) {
+                alert('⚠️ Por favor seleccione un tipo de reporte');
+                return;
+            }
+            alert(`📈 Generando reporte de ${tipoReporte}...`);
+        }
+
+        // Simulación de actualización en tiempo real
+        setInterval(() => {
+            const hora = new Date().toLocaleTimeString('es-CR');
+            console.log('Sistema actualizado:', hora);
+        }, 60000); // Actualizar cada minuto
+    </script>
+</body>
+</html>
